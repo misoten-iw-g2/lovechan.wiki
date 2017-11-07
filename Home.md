@@ -1,5 +1,5 @@
-[page](https://misoten-lovechan.appspot.com/)
-[swagger-ui](https://misoten-lovechan.appspot.com/swaggerui)
+- [ROOT](http://localhost:8080)
+- [SwaggerUI](http://localhost:8080/swaggerui/)
 
 # 環境構築
 
@@ -25,18 +25,19 @@ direnv: export ~GOPATH
 フロント開発する際は、サーバー単体実行して、APIとして使うことを想定している。
 サーバーのレンダリングするのは、distにまとめたプロダクションコードなので、clientフォルダの中身とは同期が取れていない。
 
-## サーバー単体実行
+## サーバー実行
 
 ```console
-$ cd go/src/app
-$ make run
+$ make config-set // 必要な設定ファイルをコピーする token系はslackにて共有してるので、そのままでは使えません
+$ make docker-server
 ```
 
 ## フロントもレンダリングする
 
 ```
-$ cd go/src/app
 $ make config-set
 $ make client-build
-$ make run
+$ make docker-server
 ```
+
+- [ROOT](http://localhost:8080)
